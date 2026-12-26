@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "${id}",
+  "version": "${version}",
+  "name": "${name}",
+  "description": "Contours lumineux personnalisables et compteur du filon visé, sur les blocs connus du client.",
+  "authors": [
+    "nzlz"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["nzlz.RayxClient"]
+  },
+  "mixins": [
+    "rayx.mixins.json"
+  ],
+  "accessWidener": "rayx.ct",
+  "depends": {
+    "fabricloader": ">=${loader}",
+    "minecraft": "${minecraft}",
+    "java": ">=25",
+    "fabric-api": ">=${api}"
+  }
+}

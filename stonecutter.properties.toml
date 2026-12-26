@@ -1,0 +1,83 @@
+# See https://stonecutter.kikugie.dev/wiki/v2/reference/gradle-api/structured-properties
+mod.id = "rayx"
+mod.name = "Rayx"
+mod.group = "nzlz"
+mod.version = "0.1.0"
+
+publish.status = "stable"
+publish.dry_run = false
+publish.modrinth = true
+publish.modrinth_id = "AAAAAAAA"
+
+deps.fabric_loader = "0.20.1"
+loomx.loom_version = "1.20.2"
+
+["26.4.1"]
+# Mod compatibility range in fabric.mod.json
+mod.mc_compat = ">=26.4 <=26.4.1"
+
+# List of releases to be marked compatible on Modrinth/Curseforge
+mod.mc_releases = ["26.4", "26.4.1"]
+
+# Per-version dependencies
+deps.fabric_api = "0.170.1+26.4.1"
+
+["26.4"]
+# Mod compatibility range in fabric.mod.json
+mod.mc_compat = ">=26.4 <=26.4.1"
+
+# List of releases to be marked compatible on Modrinth/Curseforge
+mod.mc_releases = ["26.4", "26.4.1"]
+
+# Per-version dependencies
+deps.fabric_api = "0.170.1+26.4.1"
+
+["26.3"]
+# Mod compatibility range in fabric.mod.json
+mod.mc_compat = "26.3"
+
+# List of releases to be marked compatible on Modrinth/Curseforge
+mod.mc_releases = ["26.3"]
+
+# Per-version dependencies
+deps.fabric_api = "0.170.0+26.3"
+
+["26.2"]
+# Mod compatibility range in fabric.mod.json
+mod.mc_compat = "26.2"
+
+# List of releases to be marked compatible on Modrinth/Curseforge
+mod.mc_releases = ["26.2"]
+
+# Per-version dependencies
+deps.fabric_api = "0.161.2+26.2"
+
+["26.1.2"]
+# Mod compatibility range in fabric.mod.json
+mod.mc_compat = ">=26.1 <=26.1.2"
+
+# List of releases to be marked compatible on Modrinth/Curseforge
+mod.mc_releases = ["26.1", "26.1.1", "26.1.2"]
+
+# Per-version dependencies
+deps.fabric_api = "0.155.5+26.1.2"
+
+["26.1.1"]
+# Mod compatibility range in fabric.mod.json
+mod.mc_compat = ">=26.1 <=26.1.2"
+
+# List of releases to be marked compatible on Modrinth/Curseforge
+mod.mc_releases = ["26.1", "26.1.1", "26.1.2"]
+
+# Per-version dependencies
+deps.fabric_api = "0.155.5+26.1.2"
+
+["26.1"]
+# Mod compatibility range in fabric.mod.json
+mod.mc_compat = ">=26.1 <=26.1.2"
+
+# List of releases to be marked compatible on Modrinth/Curseforge
+mod.mc_releases = ["26.1", "26.1.1", "26.1.2"]
+
+# Per-version dependencies
+deps.fabric_api = "0.155.5+26.1.2"
