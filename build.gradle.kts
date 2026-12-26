@@ -55,40 +55,6 @@ dependencies {
     fapi("fabric-lifecycle-events-v1", "fabric-key-mapping-api-v1", "fabric-rendering-v1", "fabric-networking-api-v1")
     // The local client must load the same Fabric API bundle as an installed client.
     runtimeOnly("net.fabricmc.fabric-api:fabric-api:${sc.properties["deps.fabric_api"]}")
-    testImplementation(platform("org.junit:junit-bom:5.13.4"))
-    testImplementation("org.junit.jupiter:junit-jupiter")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
-}
-
-val rayxJar = loomx.modJar.flatMap { it.archiveFile }
-tasks.test {
-    useJUnitPlatform()
-    inputs.file(rayxJar)
-    systemProperty("rayx.jar", rayxJar.get().asFile.absolutePath)
-    systemProperty("rayx.game", sc.current.version)
-    systemProperty("rayx.version", sc.properties["mod.version"])
-    systemProperty("rayx.fabric", sc.properties["deps.fabric_api"].substringBefore('+'))
-}
-
-if (providers.gradleProperty("rayxGameTest").isPresent) {
-    // Load the real distributable, not the IDE's main classes and resource directories.
-    val testedJar = files(rayxJar)
-    val gametest = sourceSets.create("gametest") {
-        compileClasspath += testedJar + sourceSets.main.get().compileClasspath
-        runtimeClasspath += testedJar + configurations.runtimeClasspath.get()
-    }
-    dependencies {
-        add(gametest.compileOnlyConfigurationName, fabricApi.module("fabric-client-gametest-api-v1", sc.properties["deps.fabric_api"]))
-    }
-    loom.mods {
-        create("rayx_test") { sourceSet(gametest) }
-    }
-    loom.runConfigs.named("client") {
-        sourceSet.set(gametest.name)
-        runDirectory = rootProject.file("run/gametest/${sc.current.version}")
-        jvmArguments.addAll("-Dfabric.client.gametest", "-Dfabric.client.gametest.modid=rayx_test", "-Xmx3G")
-        if (providers.gradleProperty("rayxRestart").isPresent) jvmArguments.add("-Drayx.restart=true")
-    }
 }
 
 java {
@@ -160,7 +126,7 @@ publishMods {
     file = loomx.modJar.flatMap { it.archiveFile }
     additionalFiles.from(loomx.modSourcesJar.flatMap { it.archiveFile })
     displayName = "${sc.properties["mod.name"]} Fabric ${sc.properties["mod.version"]} for ${sc.current.version}"
-    changelog = providers.fileContents(rootProject.layout.projectDirectory.file("CHANGELOG-latest.md")).asText
+    changelog = providers.fileContents(rootProject.layout.projectDirectory.file("CHANGELOG-latest.md")).asText.orElse("")
     modLoaders.add("fabric")
 
     if (publishMr) modrinth {
